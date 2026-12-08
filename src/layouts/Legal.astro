@@ -1,0 +1,79 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+
+const { frontmatter } = Astro.props;
+const title = `${frontmatter.title} · APG`;
+const description = frontmatter.description ?? '';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<main>
+			<header class="brand-header">
+				<a href="/" aria-label="Volver al inicio">
+					<img src="/apg_pfp_animation.gif" alt="Mundo APG" height="64" class="brand-logo-gif" />
+				</a>
+			</header>
+			<article class="legal card">
+				<div class="card-body">
+					<slot />
+				</div>
+			</article>
+			<nav class="legal-nav">
+				<a href="/terminos">Términos de Servicio</a>
+				<span aria-hidden="true">·</span>
+				<a href="/privacidad">Política de Privacidad</a>
+				<span aria-hidden="true">·</span>
+				<a href="/">Inicio</a>
+			</nav>
+		</main>
+	</body>
+</html>
+
+<style>
+	.legal {
+		width: 100%;
+		max-width: 760px;
+		text-align: left;
+	}
+	.legal :global(h1) {
+		margin-top: 0;
+		line-height: 1.2;
+	}
+	.legal :global(h2) {
+		margin-top: 2rem;
+		margin-bottom: 0.5rem;
+		font-size: 1.25rem;
+	}
+	.legal :global(a) {
+		color: var(--forest-green);
+		font-weight: 700;
+	}
+	.legal :global(code) {
+		background: rgba(0, 16, 17, 0.08);
+		padding: 0.1rem 0.35rem;
+		border-radius: 4px;
+	}
+	.legal :global(ul) {
+		padding-left: 1.25rem;
+	}
+	.legal-nav {
+		margin-top: 1.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		justify-content: center;
+		font-size: 0.9rem;
+	}
+	.legal-nav a {
+		color: var(--text-color);
+		font-weight: 700;
+	}
+	.legal-nav a:hover {
+		color: var(--forest-green);
+	}
+</style>
